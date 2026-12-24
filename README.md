@@ -1,106 +1,201 @@
-# AI Moot Court
+# AI Moot Court — Virtual Indian Law Bench
 
-A voice-first, Indian-law advocacy training platform where law students argue constitutional and commercial disputes orally before a neutral AI Bench against an AI Opposing Counsel, followed by an independent 100-point courtroom scorecard.
+An interactive, voice-first **AI Moot Court simulation platform** where law students practice live oral arguments against a reactive **AI Opposing Counsel** and a **Hon'ble AI Judge**, backed by deterministic citation verification and an independent **100-point rubric evaluator**.
+
+| Resource | Link |
+| :--- | :--- |
+| **Live Demo (Deployed App)** | `<!-- PASTE_VERCEL_OR_DEPLOYED_URL_HERE -->` |
+| **Full Video Walkthrough (YouTube)** | `https://youtu.be/m63vpU41Lp0` |
+| **Stack** | FastAPI · React (Vite) · Deepgram (`en-IN`) · ElevenLabs · Gemini / Groq / OpenRouter |
 
 ---
 
 ## Key Features
-- **3-Character Triangular Courtroom Stage:** Always-visible Hon'ble Bench (Judge), Opposing Counsel, and Your Counsel (anchored right) with ambient courtroom architecture backdrop, active-speaker spotlighting, live audio-reactive waveform rings, and smooth Framer Motion transitions.
-- **Push-to-Talk Voice Loop (+ Text Fallback):** Click **Take the Floor** to speak (16kHz PCM streaming), click **Yield Floor** to submit. Includes a clean **Voice | Text** safety-net toggle for instant backup.
-- **Deterministic Hearing State Machine:** Strict progression (`Opening` → `Main` → `Bench Q&A` → `Rebuttal` → `Closing` → `Completed`) with judicial interruption caps and SQLite session persistence.
-- **Anti-Hallucination Citation Verifier:** Deterministically extracts and checks Indian constitutional Articles, statutory Sections, and Supreme Court precedents against verified Tier-1 case packs and a Tier-2 corpus before the Judge responds.
-- **Resilient Multi-Provider Routing:**
-  - **LLM Fallback Chain:** Primary Gemini (`gemini-4-hydrogen` / `gemini-3.8-flash`) → `gemini-3.5-flash-lite` → **Groq** (`openai/gpt-oss-120b`, auto-skipped if prompt > 7,000 est. tokens) → **OpenRouter** (`nvidia/nemotron-3.5-super-vl:free` for large dossiers & evaluations).
-  - **STT Fallback Chain:** `gemini-transcribe-live-1` (`v1beta`) → Deepgram STT (`nova-2`, WAV / `linear16` 16kHz PCM) → Gemini multimodal audio (`gemini-3.8-flash` WAV upload).
-  - **TTS Fallback Chain:** ElevenLabs (respects `DISABLE_ELEVENLABS=true`) → Deepgram Aura TTS → Gemini TTS (`gemini-3.8-flash-lite-tts`, `v1beta`) → zero-fail browser `window.speechSynthesis`.
-- **Pre-Cached Judge Fillers:** 5 instant 0ms Judge reaction clips in `backend/static/audio_cache/`.
-- **Independent Post-Hearing Evaluator:** Separates **Report A (Formal Case Judgment)** from **Report B (100-Point Advocacy Scorecard)** with deterministic math enforcement and clickable `Turn X` transcript references.
-- **Practice Dashboard & Prep Workspace:** Select a matter, choose Petitioner/Respondent, review Proposition/Exhibits/Verified Authorities, draft a private 3-box brief, resume recent hearings, or jump directly to saved scorecards.
+
+* **Real-Time Voice & Text Courtroom:** Push-to-talk Indian-English STT (`Deepgram nova-3`, `en-IN`) with automatic WAV packaging, low-latency TTS (`ElevenLabs` / `Deepgram Aura-2` with browser `en-IN` fallback), and audio-synced spotlighting.
+* **Anti-Hallucination Citation Verifier:** Deterministically checks spoken and written statute/case citations against verified Indian legal authorities. Fabricated sections (e.g., `"Section 68B"` or `"Section 999"`) trigger an immediate red flag on stage and a live Bench reprimand.
+* **Reactive (Non-Scripted) Bench & Opposing Counsel:**
+  * Opposing Counsel must directly confront the user's latest statement before advancing her legal argument.
+  * The Judge dynamically injects a **`BENCH REPRIMAND`** if counsel cites an unverified law or makes off-topic/frivolous submissions.
+* **Audio-Synced Progressive Transcript:** Future AI turns stay hidden from the Courtroom Transcript until playback begins, preventing early leaks.
+* **Clickable Plain-English Citation Popovers:** Every verified badge (`STAT-IT-69A`, `CASE-SHREYA-SINGHAL`, etc.) opens the exact statutory provision and a plain-English takeaway for quick verification.
+* **Independent 100-Point Evaluator:** Generates a formal judgment and evidence-linked scorecard (`Petitioner` vs. `Respondent`) with clickable `Turn` badges referencing the exact transcript line.
+* **Deliberation Overlay & Synthesized Courtroom SFX:** Dark-glass deliberation state while auditing, plus lightweight Web Audio API gavel knocks and floor cues (zero external MP3 dependencies).
+* **Resilient Multi-Provider LLM Router:** Automatic fallback chain (`Gemini` → `Groq` → `OpenRouter`) with per-call timeouts and a session circuit breaker.
 
 ---
 
-## Quick Start (2 Terminals)
+## System Architecture
 
-### 1. Configure Environment
-Copy `.env.example` to `.env` in the repository root and add your keys:
-```powershell
-Copy-Item .env.example .env
-```
+```mermaid
+flowchart LR
+    U[User Mic / Browser UI<br/>React + Vite] -->|16kHz WAV / Text| API[FastAPI Backend]
+    
+    subgraph Pipeline [Live Hearing Pipeline]
+        API --> STT[STT Router<br/>Deepgram nova-3 en-IN<br/>Fallback: Gemini Flash]
+        STT --> VER[Deterministic Citation Verifier<br/>Verified Indian Statutes DB]
+        VER --> SM[Courtroom State Machine<br/>Opening · Main · Bench Q&A · Reprimand]
+        SM --> LLM[Multi-Provider LLM Router<br/>Gemini → Groq → OpenRouter]
+        LLM --> TTS[TTS Router<br/>ElevenLabs / Deepgram Aura-2<br/>Speed 0.85–0.88x]
+    end
 
-### 2. Terminal 1 — Backend (FastAPI)
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\pip.exe install -r requirements.txt
-# Optional: regenerate 5 cached Judge filler MP3s if missing
-.\.venv\Scripts\python.exe -m app.voice.precache_fillers
-.\.venv\Scripts\uvicorn.exe app.main:app --reload --port 8000
+    TTS -->|Ordered audio_turns + Flags| U
+    SM -->|Adjourn & Evaluate| EVAL[Independent Evaluator Agent<br/>100-Pt Rubric + Formal Judgment]
+    EVAL --> DB[(SQLite / Local DB)]
 ```
-
-### 3. Terminal 2 — Frontend (Vite + React)
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-Open **http://localhost:5173/** in Chrome or Edge.
 
 ---
 
-## Environment Variables (`.env`)
+## Courtroom State Machine & Evaluation Flow
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `GEMINI_API_KEY` | *(required)* | Primary Google AI Studio key (backend only) |
-| `GROQ_API_KEY` | `""` | Secondary fast LLM fallback (`openai/gpt-oss-120b`; skipped if > 7,000 est. tokens) |
-| `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | Groq OpenAI-compatible base URL |
-| `GROQ_MODEL` | `openai/gpt-oss-120b` | Default Groq model |
-| `OPENROUTER_API_KEY` | `""` | Tertiary large-context LLM fallback (dossiers & Phase 5 evaluations) |
-| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | OpenRouter OpenAI-compatible base URL |
-| `OPENROUTER_MODEL` | `nvidia/nemotron-3.5-super-vl:free` | Default OpenRouter model |
-| `DEEPGRAM_API_KEY` | `""` | Backup TTS (`aura-orion-en` / `aura-asteria-en`) & fallback STT (`nova-2`) |
-| `ELEVENLABS_API_KEY` | `""` | Optional primary TTS provider |
-| `DISABLE_ELEVENLABS` | `true` | Dev toggle to preserve ElevenLabs free-tier credits |
-| `USE_LOCAL_DB` | `true` | Local SQLite persistence (`backend/data/moot_court.db`) |
-| `LLM_TIMEOUT_SECONDS` | `8.0` | Timeout before triggering LLM fallback on live turns |
-| `GROQ_MAX_ESTIMATED_TOKENS` | `7000` | Token guard to avoid Groq free-tier 8K TPM limits |
+```mermaid
+stateDiagram-v2
+    [*] --> Dashboard
+    Dashboard --> Preparation : Select Case & Side
+    Preparation --> Opening_Human : Enter Courtroom
+    Opening_Human --> Opening_AI : Yield Floor
+    Opening_AI --> Main_Human
+    Main_Human --> Main_AI : Yield Floor
+    Main_AI --> Judicial_QA
+    Judicial_QA --> Main_Human : Continue Argument
+
+    Opening_Human --> Bench_Reprimand : Unverified Citation / Off-Topic
+    Main_Human --> Bench_Reprimand : Unverified Citation / Off-Topic
+    Bench_Reprimand --> Main_Human : Return to Legal Issue
+
+    Main_Human --> Deliberation : Adjourn & Evaluate
+    Judicial_QA --> Deliberation : Adjourn & Evaluate
+    Deliberation --> Scorecard : Formal Judgment & 100-Pt Audit
+    Scorecard --> [*]
+```
 
 ---
 
-## Verification Tests
-```powershell
-# Backend test suite (mocked, zero API spend)
-cd backend
-.\.venv\Scripts\pytest.exe -k "not live" -v
+## Seeded Indian Law Cases
 
-# Frontend type-check & production build
-cd frontend
-npx tsc --noEmit
-npm run build
-```
+### 1. Constitutional Law — *Aarav Mehta & Anr. v. Union of India & Ors.*
+* **Court:** Supreme Court of India (Article 32 Writ Petition)
+* **Issue:** Challenge to an emergency **Section 69A (IT Act, 2000)** online takedown order on free speech grounds under **Article 19(1)(a)** and **Article 19(2)** (procedural safeguards, *proximate nexus*, and proportionality).
+* **Key Authorities:** Article 19(1)(a) & 19(2), Section 69A IT Act, *Shreya Singhal v. Union of India*, *Anuradha Bhasin v. Union of India*, *K.S. Puttaswamy v. Union of India*, *S. Rangarajan v. P. Jagjivan Ram*.
+
+### 2. Contract Law — *Narmada Precision Components Pvt. Ltd. v. Kaveri Solar Grid Ltd.*
+* **Court:** High Court of Judicature at Bombay (Commercial Division)
+* **Issue:** 11-week solar component delivery delay caused by a maritime canal disruption—testing **Force Majeure**, frustration under **Section 56**, and cover damages under **Section 73** of the Indian Contract Act, 1872.
+* **Key Authorities:** Section 56 & Section 73 (Indian Contract Act, 1872), *Satyabrata Ghose v. Mugneeram Bangur & Co.*
 
 ---
 
 ## Project Structure
+
 ```text
 ├── backend/
-│   ├── app/
-│   │   ├── agents/          # judge_agent, advocate_agent, evaluator_agent
-│   │   ├── api/             # hearings.py (REST + WS + audio-ws), evaluations.py
-│   │   ├── core/            # llm_router.py (4-step Gemini -> Flash-Lite -> Groq -> OpenRouter)
-│   │   ├── courtroom/       # state_machine.py, session_store.py, evaluation_store.py
-│   │   ├── legal_research/  # case_loader.py, citation_verifier.py, vector_store.py
-│   │   ├── schemas/         # evaluation.py (100-pt rubric & judgment Pydantic models)
-│   │   └── voice/           # stt_service.py, tts_router.py, precache_fillers.py
-│   ├── data/                # 2 seeded Indian law cases, legal_corpus.json, optional PDFs in docs/
-│   ├── static/audio_cache/  # 5 pre-cached instant Judge filler clips
-│   └── tests/               # test_phase1..6.py
+│   ├── api/                 # FastAPI routes (hearings, evaluations, cases)
+│   ├── agents/              # advocate_agent, judge_agent, evaluator_agent
+│   ├── core/                # config.py, multi-provider llm_router.py
+│   ├── courtroom/           # state_machine.py, citation_verifier.py
+│   ├── data/                # Seeded case JSONs & local SQLite DB (gitignored)
+│   ├── voice/               # stt_service.py (Deepgram en-IN), tts_router.py
+│   └── requirements.txt
 └── frontend/
-    ├── public/avatars/      # judge.png, opponent.png, user_counsel.png
-    ├── public/images/       # courtroom-ambient-bg.png
-    └── src/
-        ├── components/Courtroom/
-        ├── hooks/           # useCourtroomAudio.ts, useHearingSession.ts
-        ├── pages/           # Dashboard.tsx, Preparation.tsx, Results.tsx
-        └── types/           # courtroom.ts
+    ├── src/
+    │   ├── components/      # CourtroomStage, Citation Popovers, Transcript
+    │   ├── hooks/           # useCourtroomAudio, useHearingSession
+    │   ├── pages/           # Dashboard, Preparation, Hearing, Results
+    │   └── utils/           # courtroomSfx.ts (Web Audio API gavel & cues)
+    ├── vercel.json          # SPA rewrite rule for React Router
+    └── package.json
 ```
+
+---
+
+## Local Setup & Installation
+
+### Prerequisites
+* **Python 3.11+**
+* **Node.js 18+** & **npm**
+* API Keys: `GEMINI_API_KEY` (required), plus optional `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `DEEPGRAM_API_KEY`, and `ELEVENLABS_API_KEY`.
+
+### 1. Clone the Repository
+```bash
+git clone <your-repo-url>
+cd <your-repo-folder>
+```
+
+### 2. Configure Backend & Environment Variables
+Create a `.env` file in the backend/root directory (never commit `.env` to GitHub):
+
+```env
+# Primary LLM, STT fallback, TTS & Embeddings (Google AI Studio)
+GEMINI_API_KEY=<your_gemini_api_key>
+
+# Secondary LLM Fallback — Groq (OpenAI-compatible endpoint)
+GROQ_API_KEY=<your_groq_api_key>
+GROQ_BASE_URL=[https://api.groq.com/openai/v1](https://api.groq.com/openai/v1)
+GROQ_MODEL=openai/gpt-oss-120b
+
+# Tertiary LLM Fallback — OpenRouter
+OPENROUTER_API_KEY=<your_openrouter_api_key>
+OPENROUTER_BASE_URL=[https://openrouter.ai/api/v1](https://openrouter.ai/api/v1)
+OPENROUTER_MODEL=nvidia/nemotron-3.5-super-vl:free
+
+# Voice Providers (set DISABLE_ELEVENLABS=true to save credits while testing)
+DEEPGRAM_API_KEY=<your_deepgram_api_key>
+ELEVENLABS_API_KEY=<your_elevenlabs_api_key>
+DISABLE_ELEVENLABS=true
+
+# Database
+USE_LOCAL_DB=true
+LOCAL_DB_PATH=backend/data/moot_court.db
+
+# CORS
+BACKEND_CORS_ORIGINS=http://localhost:5173,[http://127.0.0.1:5173](http://127.0.0.1:5173)
+```
+
+Install dependencies and start the FastAPI server:
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+*(If your entry file is `backend/main.py`, run `uvicorn main:app --reload --port 8000`.)*
+
+### 3. Start the Frontend
+```bash
+cd frontend
+npm install
+```
+Create `frontend/.env` with:
+```env
+VITE_API_BASE_URL=http://localhost:8000
+VITE_WS_BASE_URL=ws://localhost:8000
+```
+Run the dev server:
+```bash
+npm run dev
+```
+Open `http://localhost:5173` in your browser and allow microphone access.
+
+---
+
+## How to Use (Judge & Evaluator Quick Test)
+
+1. **Select a Case & Side:** From the **Practice Dashboard**, pick Constitutional or Contract Law and choose Petitioner or Respondent.
+2. **Review Brief (or Skip):** Inspect **Exhibits & Proofs** and **Verified Authorities** on the Preparation screen, or click **Skip Prep & Enter Courtroom**.
+3. **Deliver a Real Argument (Voice or Text):** Click **Take the Floor**, present your argument, and click **Yield Floor**. Listen to Opposing Counsel's rebuttal and click any verified citation chip (e.g., `STAT-IT-69A`) to view the underlying law in plain English.
+4. **Test Anti-Hallucination Live:** Invent any fake section number (e.g., *"Section 999 of the Cyber Act"*) or ask an off-topic question. Watch the red **Unverified Citation Flagged** warning trigger and the AI Judge issue a live **`BENCH REPRIMAND`**.
+5. **Adjourn & Audit:** Click **Adjourn & Evaluate** in the top bar to open the Deliberation screen, then review the **100-Point Scorecard**, Formal Judgment, and clickable `Turn` reference drawer.
+
+---
+
+## Deployment
+
+* **Frontend (Vercel):** Set Root Directory to `frontend`, Framework to `Vite`, include `frontend/vercel.json` for SPA routing, and configure `VITE_API_BASE_URL` (`https://...`) and `VITE_WS_BASE_URL` (`wss://...`).
+* **Backend (Docker / Hugging Face Spaces / Render):** Deploy `backend/` with `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, add all `.env` secrets in the platform dashboard, and set `BACKEND_CORS_ORIGINS` to your deployed Vercel URL.
+
+---
+
+## License
+
+Built for hackathon demonstration and educational practice. Legal simulations are for training purposes and do not constitute formal legal advice.
