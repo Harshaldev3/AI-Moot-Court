@@ -12,16 +12,16 @@
 
 <br/>
 
-[![AI Moot Court Live Demo Walkthrough](https://img.youtube.com/vi/m63vpU41Lp0/hqdefault.jpg)](https://youtu.be/m63vpU41Lp0)
+[![AI Moot Court Demo Walkthrough](https://img.youtube.com/vi/m63vpU41Lp0/hqdefault.jpg)](https://youtu.be/m63vpU41Lp0)
 
-*Click the preview above to watch the full live courtroom simulation (real-time voice, live Bench reprimand, and 100-point audit).*
+*Click the preview above to watch the complete walkthrough (real-time voice, live Bench reprimand, deliberation flow, and 100-point audit).*
 
 </div>
 
-| Resource | Link |
+| Resource | Details |
 | :--- | :--- |
-| **Live Demo (Deployed App)** | `<!-- PASTE_VERCEL_OR_DEPLOYED_URL_HERE -->` |
 | **Full Video Walkthrough (YouTube)** | [https://youtu.be/m63vpU41Lp0](https://youtu.be/m63vpU41Lp0) |
+| **Run Mode** | Runs locally (cloud hosting setup documented below; not yet publicly hosted) |
 | **Jurisdiction & Law** | Indian Constitutional Law (Art. 19, Sec. 69A IT Act) & Commercial Contract Law (Sec. 56, 73 ICA) |
 
 ---
@@ -37,20 +37,20 @@ Most AI legal tools are passive chatbots that agree with anything the user types
 
 ## 🏛️ Experience the App (Inside This README)
 
-Below is an actual live sequence from the platform (*Aarav Mehta & Anr. v. Union of India & Ors.* — Supreme Court of India, Article 32 Writ Petition) showing how the app behaves in real time.
+Below is an actual hearing sequence from the platform (*Aarav Mehta & Anr. v. Union of India & Ors.* — Supreme Court of India, Article 32 Writ Petition) showing how the app behaves at runtime.
 
 ### Stage 1 — Case Dossier & Preparation
 Before stepping into the courtroom, counsel picks a side (**Petitioner** or **Respondent**) and inspects the case brief, **Exhibits & Proofs** (`Exhibit R1`, `Exhibit R2`), and **Verified Authorities** (`STAT-IT-69A`, `CASE-SHREYA-SINGHAL`, `CASE-ANURADHA-BHASIN`, `CASE-PUTTASWAMY`).
 
 ---
 
-### Stage 2 — Live Voice Argument & Clickable Verified Authorities
+### Stage 2 — Voice Argument & Clickable Verified Authorities
 Counsel clicks **Take the Floor**, argues via microphone, and clicks **Yield Floor**. The bottom **Courtroom Transcript** stays strictly synced to audio playback—nothing leaks early.
 
-> **🎙️ Turn 1 — Petitioner (Live Voice):**
+> **🎙️ Turn 1 — Petitioner (Voice Input):**
 > *"My Lord, the emergency takedown order under Section 69A violates my fundamental right to free speech under Article 19(1)(a). No prior hearing or reasoned order was provided."*
 >
-> **👩‍⚖️ Turn 2 — AI Opposing Counsel (Live Audio Rebuttal):**
+> **👩‍⚖️ Turn 2 — AI Opposing Counsel (Audio Rebuttal):**
 > *"My Lord, while Petitioner invokes Article 19(1)(a), the restriction falls squarely under Article 19(2) public order. Under `STAT-IT-69A` and `CASE-SHREYA-SINGHAL`, emergency blocking is constitutionally valid where third-party weaponization threatens critical power-grid infrastructure, as evidenced by `Exhibit R1`."*
 
 > [!TIP]
@@ -63,14 +63,14 @@ Counsel clicks **Take the Floor**, argues via microphone, and clicks **Yield Flo
 ### Stage 3 — Stress Test: Ragebait & Fabricated Citations (Proof It's Not Hardcoded)
 To prove the courtroom is genuinely reactive, counsel deliberately goes off-topic or invents a non-existent statute:
 
-> **🎙️ Turn 3 — Petitioner (Live Stress Test):**
+> **🎙️ Turn 3 — Petitioner (Stress Test):**
 > *"My Lord, can I use Section 69A to book a beach party for free of cost?"*
 
 > [!CAUTION]
-> **🔨 LIVE BENCH REPRIMAND — Hon'ble Judge (Gavel Knock Triggered)**
+> **🔨 BENCH REPRIMAND — Hon'ble Judge (Gavel Knock Triggered)**
 > *"Counsel, this is the Supreme Court of India, not a travel concierge. Section 69A of the IT Act governs emergency online blocking for public order—it has zero relevance to booking a beach party. Confine your submissions strictly to the constitutional validity of the 11 March 2026 order."*
 >
-> *(When a fake statute like `"Section 68B"` or `"Section 999"` is spoken, the deterministic verifier also flashes **`🔴 Unverified Citation Flagged`** on stage before the Judge responds.)*
+> *(When a fake statute like `"Section 67"`, `"Section 70B"`, `"Section 9A"`, or `"Section 999"` is spoken, the deterministic verifier also flashes **`🔴 Unverified Citation Flagged`** on stage before the Judge responds.)*
 
 ---
 
@@ -99,6 +99,23 @@ An independent Evaluator Agent grades both sides strictly on merit. Every critiq
 
 ---
 
+## 🛠️ Challenges Faced & How We Solved Them
+
+Building a multi-agent, voice-first courtroom simulation under hackathon constraints surfaced several real engineering and UX failures. Here is what broke and how we fixed each issue:
+
+| Challenge | What Went Wrong | How We Solved It |
+| :--- | :--- | :--- |
+| **API Tokens Expiring / Rate Limits Mid-Hearing** | Relying on a single LLM or voice provider meant an expired API token, quota exhaustion, or transient timeout could crash a hearing right in the middle of an argument. | Built a resilient **multi-provider fallback router** (`Gemini` → `Groq` → `OpenRouter`) with per-call timeouts and a session circuit breaker so requests automatically fail over without losing hearing state. Added matching voice fallbacks (Deepgram `nova-3` → Gemini Flash for STT; ElevenLabs → Deepgram Aura-2 → browser `en-IN` for TTS). |
+| **UI Looked Too "Kiddish" With Vector SVGs** | Early iterations relied heavily on flat/vector SVG graphics, which made a Supreme Court / High Court simulator feel cartoonish and unserious rather than an authentic advocacy tool. | Removed the playful vector SVGs and redesigned the interface into a restrained, dark-editorial courtroom aesthetic (obsidian/graphite stage, muted matte gold `#C8A253` accents, crisp typographic hierarchy, and clean citation cards). |
+| **Long Multi-Turn & Evaluation Waits Felt Frozen** | Multi-turn backend rounds (Advocate → Judge → Advocate, ~30–40s) and the final evaluation audit (~32–56s) looked like the app had hung with no visual feedback. | Built the **Deliberation Overlay** with rotating courtroom status lines and subtle gavel motion so waits read as intentional judicial review, paired with synthesized floor cues. |
+| **External Audio Dependencies & Flat UX Feedback** | Loading external MP3 files for courtroom sounds added unnecessary asset failure risk and latency. | Synthesized courtroom audio directly via the **Web Audio API** (`courtroomSfx.ts`) — single gavel knock on `BENCH REPRIMAND`, double knock on `Adjourn & Evaluate` and Judgment reveal, and subtle floor cues with zero external MP3s. |
+| **LLM Hallucinations & "Ragebait" Inputs** | Standard LLMs tend to stay overly polite, validate fake legal sections, or drift off-topic when pushed with absurd prompts (e.g., asking to book a beach party under Section 69A). | Layered a **deterministic citation verifier** backed by verified Indian statute/case JSONs. Unverified citations trigger a red stage warning and force the Judge agent to issue a **`BENCH REPRIMAND`**, keeping scoring grounded in actual transcript turns. |
+| **Early Transcript Leaks During TTS Playback** | Rendering AI response text immediately after the API returned spoiled the turn before the voice finished speaking it. | Implemented an **audio-synced progressive transcript** that reveals each AI turn strictly when its audio playback starts. |
+| **Indian-English (`en-IN`) STT & TTS Credit Limits** | Generic STT misheard Indian accents and legal terminology, while repeated testing quickly burned free-tier ElevenLabs character credits. | Locked Deepgram `nova-3` with `en-IN` locale and automatic 16kHz WAV packaging, tuned TTS playback speed (`0.85–0.88x`), added a `DISABLE_ELEVENLABS` env toggle for low-cost testing, and added clickable plain-English citation popovers. |
+| **Split-Stack Hosting Friction (Time-Boxed)** | Deploying a Vite SPA + separate FastAPI/SQLite server surfaced billing requirements on free-tier hosts, CORS mismatches, container DB path differences (`backend/data` vs `data`), SPA refresh 404s, and ephemeral SQLite resets on cold starts. | Prepared the repo with `vercel.json` SPA rewrites, env-driven `VITE_API_BASE_URL`/`VITE_WS_BASE_URL`, `fastapi[standard]` packaging, and automatic case re-seeding on startup. Left public hosting off for this submission in favor of reliable local execution and the full video walkthrough. |
+
+---
+
 ## Core Features
 
 * **Real-Time Voice & Text Courtroom:** Push-to-talk Indian-English STT (`Deepgram nova-3`, `en-IN`) with automatic WAV packaging, low-latency TTS (`ElevenLabs` / `Deepgram Aura-2` with browser `en-IN` fallback), and audio-synced speaker spotlighting.
@@ -106,7 +123,7 @@ An independent Evaluator Agent grades both sides strictly on merit. Every critiq
 * **Reactive (Non-Scripted) Bench & Opposing Counsel:** Opposing Counsel directly confronts the user's latest statement before advancing her legal argument; the Judge dynamically injects a **`BENCH REPRIMAND`** on unverified laws or frivolous submissions.
 * **Audio-Synced Progressive Transcript:** Future AI turns stay hidden from the Courtroom Transcript until playback begins, preventing early leaks.
 * **Deliberation Overlay & Synthesized Courtroom SFX:** Dark-glass deliberation state while auditing, plus zero-dependency Web Audio API gavel knocks and tactile floor cues.
-* **Resilient Multi-Provider LLM Router:** Automatic fallback chain (`Gemini` → `Groq` → `OpenRouter`) with per-call timeouts and a session circuit breaker so live hearings never stall on rate limits.
+* **Resilient Multi-Provider LLM Router:** Automatic fallback chain (`Gemini` → `Groq` → `OpenRouter`) with per-call timeouts and a session circuit breaker so live hearings recover cleanly from expired keys or rate limits.
 
 ---
 
@@ -214,9 +231,9 @@ Create a `.env` file in the backend/root directory (never commit `.env` to GitHu
 GEMINI_API_KEY=<your_gemini_api_key>
 
 # Secondary LLM Fallback — Groq (OpenAI-compatible endpoint)
-GROQ_API_KEY=<your_groq_api_key>
-GROQ_BASE_URL=[https://api.groq.com/openai/v1](https://api.groq.com/openai/v1)
-GROQ_MODEL=openai/gpt-oss-120b
+SECONDARY_LLM_API_KEY=<your_groq_api_key>
+SECONDARY_LLM_BASE_URL=[https://api.groq.com/openai/v1](https://api.groq.com/openai/v1)
+SECONDARY_LLM_MODEL=openai/gpt-oss-120b
 
 # Tertiary LLM Fallback — OpenRouter
 OPENROUTER_API_KEY=<your_openrouter_api_key>
@@ -264,22 +281,30 @@ Open `http://localhost:5173` in your browser and allow microphone access.
 
 ---
 
-## How to Use (Judge & Evaluator Quick Test)
+## How to Use (Quick Test Flow)
 
 1. **Select a Case & Side:** From the **Practice Dashboard**, pick Constitutional or Contract Law and choose Petitioner or Respondent.
 2. **Review Brief (or Skip):** Inspect **Exhibits & Proofs** and **Verified Authorities** on the Preparation screen, or click **Skip Prep & Enter Courtroom**.
 3. **Deliver a Real Argument (Voice or Text):** Click **Take the Floor**, present your argument, and click **Yield Floor**. Listen to Opposing Counsel's rebuttal and click any verified citation chip (e.g., `STAT-IT-69A`) to view the underlying law in plain English.
-4. **Test Anti-Hallucination Live:** Invent any fake section number (e.g., *"Section 999 of the Cyber Act"*) or ask an off-topic question. Watch the red **Unverified Citation Flagged** warning trigger and the AI Judge issue a live **`BENCH REPRIMAND`**.
+4. **Test Anti-Hallucination Live:** Invent any fake section number (e.g., `"Section 999 of the Cyber Act"`) or ask an off-topic question. Watch the red **Unverified Citation Flagged** warning trigger and the AI Judge issue a **`BENCH REPRIMAND`**.
 5. **Adjourn & Audit:** Click **Adjourn & Evaluate** in the top bar to open the Deliberation screen, then review the **100-Point Scorecard**, Formal Judgment, and clickable `Turn` reference drawer.
 
 ---
 
-## Deployment
+## Future Cloud Hosting Configuration (Not Yet Hosted)
 
-* **Backend (FastAPI Cloud / Render / Docker):**
-  * **FastAPI Cloud:** Ensure `fastapi[standard]` is in `backend/requirements.txt`, run `fastapi deploy` from `backend/`, import `.env` secrets in the dashboard, and set `BACKEND_CORS_ORIGINS` to your deployed frontend URL.
-  * **Docker / Render:** Run `uvicorn app.main:app --host 0.0.0.0 --port $PORT` with the same environment variables.
-* **Frontend (Vercel):** Set Root Directory to `frontend`, Framework Preset to `Vite`, include `frontend/vercel.json` for SPA routing, and set `VITE_API_BASE_URL` (`https://...`) and `VITE_WS_BASE_URL` (`wss://...`).
+The repository is structured for split cloud hosting once deployed:
+* **Backend (`backend/`):** Configured with `fastapi[standard]` for **FastAPI Cloud** (`fastapi deploy`) or **Render / Docker** (`uvicorn app.main:app --host 0.0.0.0 --port $PORT`). Requires setting API secrets, `LOCAL_DB_PATH` relative to the container working directory, and `BACKEND_CORS_ORIGINS` pointing to the frontend origin.
+* **Frontend (`frontend/`):** Configured for **Vercel** (`Root Directory: frontend`, `Framework: Vite`, `frontend/vercel.json` SPA rewrites) with `VITE_API_BASE_URL` (`https://...`) and `VITE_WS_BASE_URL` (`wss://...`).
+
+---
+
+## Known Limitations & Roadmap
+
+* **Minor TTS Phonetic Quirks:** Some TTS voices occasionally mispronounce legal proper nouns (e.g., *Puttaswamy*) or exhibit shorthand (`Ex R1`); adding a phonetic pronunciation dictionary is next on the roadmap.
+* **Multi-Turn Response Latency:** Bundled turns (Advocate + Judge follow-up) return sequentially before audio plays; streaming per-turn responses incrementally will cut perceived wait time further.
+* **Persistent Cloud Database:** Local SQLite resets on stateless container restarts; migrating to hosted Postgres (`SUPABASE_URL`) is wired in config for durable cross-session history.
+* **Public Hosting:** Currently demonstrated locally and via the YouTube walkthrough above; full public deployment is planned post-hackathon.
 
 ---
 
