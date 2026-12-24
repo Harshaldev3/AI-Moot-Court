@@ -1,0 +1,176 @@
+{
+  "case_id": "contract-ica-force-majeure",
+  "title": "Narmada Precision Components Pvt. Ltd. v. Kaveri Solar Grid Ltd.",
+  "short_title": "Force Majeure & Commercial Supply Breach",
+  "domain": "Contract Law",
+  "court": "High Court of Judicature at Bombay (Commercial Division)",
+  "year_fictional": 2025,
+  "difficulty": "Intermediate",
+  "estimated_minutes": 15,
+  "summary": "A supplier of specialised solar inverter components invokes Section 56 of the Indian Contract Act, 1872 and a narrowly drafted Force Majeure clause after a maritime canal disruption tripled freight costs and delayed delivery by 11 weeks. The buyer terminated the contract and claimed substantial damages for substitute procurement under Section 73.",
+  "sides": {
+    "petitioner": {
+      "label": "Petitioner",
+      "party_name": "Narmada Precision Components Pvt. Ltd. (Supplier / Claimant)",
+      "stance": "Performance became commercially and practically impossible due to an unforeseeable geopolitical blockade; the contract stood suspended or frustrated under Clause 14 and Section 56 of the Indian Contract Act, 1872, and Respondent's premature termination entitles Petitioner to relief from damages."
+    },
+    "respondent": {
+      "label": "Respondent",
+      "party_name": "Kaveri Solar Grid Ltd. (Buyer / Counter-Claimant)",
+      "stance": "Increased freight costs and routing delays merely rendered the contract more onerous, not impossible. Under Energy Watchdog and Satyabrata Ghose, Section 56 does not excuse commercial hardship; alternative air-freight and Cape routes existed, entitling Respondent to damages under Section 73 for breach."
+    }
+  },
+  "issues_framed": [
+    "Whether the maritime shipping disruption constitutes a Force Majeure event under Clause 14 of the Master Supply Agreement, read with Section 32 of the Indian Contract Act, 1872?",
+    "Alternatively, whether the contract became frustrated or impossible to perform within the meaning of Section 56 of the Indian Contract Act, 1872?",
+    "Whether Respondent is entitled to recover the incremental cost of Rs. 4.6 crore spent on substitute procurement as direct damages under Section 73 of the Indian Contract Act, 1872, and whether it discharged its duty to mitigate?"
+  ],
+  "fictional_facts": [
+    "On 10 October 2024, Petitioner Narmada Precision Components Pvt. Ltd. executed a binding Master Supply Agreement (MSA) under Section 10 of the Indian Contract Act, 1872 with Respondent Kaveri Solar Grid Ltd. to supply 1,200 specialised solar inverter modules at a fixed CIF price of Rs. 18 crore, deliverable in two tranches by 15 January 2025 and 15 March 2025.",
+    "Clause 14 (Force Majeure) of the MSA excuses delay or non-performance directly caused by 'war, declared blockade, natural calamity, or act of God rendering performance impossible,' provided written notice is issued within 7 days. It expressly excludes 'general market fluctuations, currency depreciation, or price increases in raw materials or freight.'",
+    "Tranche 1 (600 modules) was delivered on time on 14 January 2025. On 28 January 2025, armed maritime tensions closed the primary international shipping corridor used by Petitioner's contracted carrier.",
+    "Alternate routing around the southern cape added 38 days to transit time and raised marine freight charges from Rs. 85 lakh to Rs. 2.65 crore (a 212% freight spike, increasing total contract cost by roughly 10%). Air-freight quotes exceeded Rs. 5.1 crore.",
+    "On 3 February 2025, Petitioner issued written notice under Clause 14 requesting an 11-week extension or an equitable price adjustment. Respondent rejected the price adjustment on 7 February 2025, insisting on delivery by 15 March 2025 under the fixed-price terms.",
+    "When Tranche 2 did not arrive by 22 March 2025, Respondent terminated the MSA for repudiatory breach and procured 600 replacement modules from a domestic competitor at Rs. 13.6 crore (Rs. 4.6 crore above the agreed Tranche 2 price of Rs. 9 crore), claiming the differential as damages under Section 73."
+  ],
+  "evidence": [
+    {
+      "exhibit_id": "EX-P1",
+      "title": "Master Supply Agreement — Clause 14 (Force Majeure)",
+      "offered_by": "petitioner",
+      "summary": "Covers 'war, declared blockade, natural calamity, or act of God rendering performance impossible,' with a 7-day notice requirement, while excluding 'general market fluctuations or price increases in raw materials or freight.'"
+    },
+    {
+      "exhibit_id": "EX-P2",
+      "title": "Freight Forwarder Disruption Advisory (30 January 2025)",
+      "offered_by": "petitioner",
+      "summary": "Confirms suspension of primary corridor voyages, 38-day Cape rerouting delay, and revised freight estimate of Rs. 2.65 crore. Notes vessels are physically capable of completing the longer route."
+    },
+    {
+      "exhibit_id": "EX-R1",
+      "title": "Domestic Substitute Procurement Invoice (28 March 2025)",
+      "offered_by": "respondent",
+      "summary": "Shows purchase of 600 compatible modules from a Bengaluru manufacturer for Rs. 13.6 crore with 10-day delivery to meet Respondent's statutory grid commissioning deadline."
+    },
+    {
+      "exhibit_id": "EX-R2",
+      "title": "Email Correspondence (7 February 2025)",
+      "offered_by": "respondent",
+      "summary": "Respondent explicitly requested delivery via alternate route at the contracted CIF price, declining any surcharge but offering a 7-day grace period up to 22 March 2025."
+    }
+  ],
+  "legal_sources": [
+    {
+      "source_id": "STAT-ICA-10",
+      "type": "statute",
+      "citation": "Section 10, Indian Contract Act, 1872",
+      "full_title": "Section 10 of the Indian Contract Act, 1872",
+      "aliases": ["section 10", "sec 10", "s. 10", "section 10 of the ica", "section 10 indian contract act"],
+      "verified": true,
+      "summary": "Provides that all agreements are contracts if made by free consent of competent parties, for a lawful consideration and lawful object, and not expressly declared void."
+    },
+    {
+      "source_id": "STAT-ICA-32",
+      "type": "statute",
+      "citation": "Section 32, Indian Contract Act, 1872",
+      "full_title": "Section 32 of the Indian Contract Act, 1872",
+      "aliases": ["section 32", "sec 32", "s. 32", "section 32 of the ica", "section 32 indian contract act"],
+      "verified": true,
+      "summary": "Governs enforcement of contingent contracts. Where a contract itself contains an express or implied force majeure clause dealing with a contingency, it is governed by Section 32 rather than Section 56."
+    },
+    {
+      "source_id": "STAT-ICA-56",
+      "type": "statute",
+      "citation": "Section 56, Indian Contract Act, 1872",
+      "full_title": "Section 56 of the Indian Contract Act, 1872",
+      "aliases": ["section 56", "sec 56", "s. 56", "section 56 of the ica", "section 56 indian contract act", "doctrine of frustration"],
+      "verified": true,
+      "summary": "Declares void a contract to do an act which, after the contract is made, becomes impossible, or, by reason of some event which the promisor could not prevent, unlawful."
+    },
+    {
+      "source_id": "STAT-ICA-73",
+      "type": "statute",
+      "citation": "Section 73, Indian Contract Act, 1872",
+      "full_title": "Section 73 of the Indian Contract Act, 1872",
+      "aliases": ["section 73", "sec 73", "s. 73", "section 73 of the ica", "section 73 indian contract act"],
+      "verified": true,
+      "summary": "Entitles the injured party to compensation for any loss or damage caused by breach which naturally arose in the usual course of things or which the parties knew to be likely to result from breach. The Explanation requires taking into account the means which existed of remedying the inconvenience (duty to mitigate)."
+    },
+    {
+      "source_id": "STAT-ICA-74",
+      "type": "statute",
+      "citation": "Section 74, Indian Contract Act, 1872",
+      "full_title": "Section 74 of the Indian Contract Act, 1872",
+      "aliases": ["section 74", "sec 74", "s. 74", "section 74 of the ica", "section 74 indian contract act"],
+      "verified": true,
+      "summary": "Governs liquidated damages and penalties stipulated in a contract, awarding reasonable compensation not exceeding the amount named."
+    },
+    {
+      "source_id": "CASE-SATYABRATA-GHOSE",
+      "type": "precedent",
+      "citation": "Satyabrata Ghose v. Mugneeram Bangur & Co., AIR 1954 SC 44",
+      "full_title": "Satyabrata Ghose v. Mugneeram Bangur & Co.",
+      "aliases": ["satyabrata ghose", "satyabrata ghose v mugneeram bangur", "mugneeram bangur"],
+      "verified": true,
+      "summary": "Held that 'impossible' under Section 56 is not limited to physical or literal impossibility, but covers events that fundamentally strike at the root of the contract and make performance impracticable and useless from the object and purpose the parties had in view."
+    },
+    {
+      "source_id": "CASE-ENERGY-WATCHDOG",
+      "type": "precedent",
+      "citation": "Energy Watchdog v. Central Electricity Regulatory Commission, (2017) 14 SCC 80",
+      "full_title": "Energy Watchdog v. Central Electricity Regulatory Commission",
+      "aliases": ["energy watchdog", "energy watchdog v cerc", "energy watchdog v. cerc"],
+      "verified": true,
+      "summary": "Clarified that force majeure clauses are governed by Section 32 (not Section 56) when they cover the contingency. Held that an unexpected rise in price or freight does not frustrate a contract under Section 56; mere onerousness or loss of profitability is not impossibility where alternative modes of performance exist."
+    },
+    {
+      "source_id": "CASE-ALOPI-PARSHAD",
+      "type": "precedent",
+      "citation": "Alopi Parshad & Sons Ltd. v. Union of India, AIR 1960 SC 588",
+      "full_title": "Alopi Parshad & Sons Ltd. v. Union of India",
+      "aliases": ["alopi parshad", "alopi parshad v union of india", "alopi parshad v. uoi"],
+      "verified": true,
+      "summary": "Held that parties are not absolved from contractual performance merely because the turn of events made the bargain onerous or unremunerative due to wartime or extraordinary price increases."
+    },
+    {
+      "source_id": "CASE-MURLIDHAR",
+      "type": "precedent",
+      "citation": "Murlidhar Chiranjilal v. Harishchandra Dwarkadas, AIR 1962 SC 366",
+      "full_title": "Murlidhar Chiranjilal v. Harishchandra Dwarkadas",
+      "aliases": ["murlidhar chiranjilal", "murlidhar v harishchandra"],
+      "verified": true,
+      "summary": "Reaffirmed the twin principles under Section 73: (i) placing the innocent party in the same monetary position as if the contract had been performed, and (ii) the duty to take all reasonable steps to mitigate loss arising from breach."
+    },
+    {
+      "source_id": "CASE-HADLEY-BAXENDALE",
+      "type": "precedent",
+      "citation": "Hadley v. Baxendale, (1854) 9 Ex 341",
+      "full_title": "Hadley v. Baxendale",
+      "aliases": ["hadley v baxendale", "hadley v. baxendale", "hadley"],
+      "verified": true,
+      "summary": "Common law foundation of Section 73 defining remoteness of damages: recoverable losses must arise naturally in the usual course of things or have been within the reasonable contemplation of both parties at contract formation."
+    }
+  ],
+  "custom_vocabulary": [
+    "Narmada Precision",
+    "Kaveri Solar Grid",
+    "Indian Contract Act",
+    "Section 10",
+    "Section 32",
+    "Section 56",
+    "Section 73",
+    "Section 74",
+    "Force Majeure",
+    "Satyabrata Ghose",
+    "Mugneeram Bangur",
+    "Energy Watchdog",
+    "Alopi Parshad",
+    "Murlidhar Chiranjilal",
+    "Hadley v. Baxendale",
+    "doctrine of frustration",
+    "commercial hardship",
+    "repudiatory breach",
+    "duty to mitigate",
+    "CIF price"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "case_id": "const-art19-digital-speech",
+  "title": "Aarav Mehta & Anr. v. Union of India & Ors.",
+  "short_title": "Digital Free Speech & Takedown Order",
+  "domain": "Constitutional Law",
+  "court": "Supreme Court of India (Writ Petition under Article 32)",
+  "year_fictional": 2025,
+  "difficulty": "Intermediate",
+  "estimated_minutes": 15,
+  "summary": "An independent investigative journalist and a digital civic platform challenge a sweeping emergency blocking and takedown order issued under Section 69A of the Information Technology Act, 2000, directing removal of a 14-minute documentary and an accompanying public-thread archive alleging procurement irregularities in a state smart-meter tender.",
+  "sides": {
+    "petitioner": {
+      "label": "Petitioner",
+      "party_name": "Aarav Mehta & CivicLens Media Foundation",
+      "stance": "The blanket blocking order is disproportionate, procedurally defective, lacks a proximate nexus to public order under Article 19(2), and impermissibly chills protected investigative journalism under Article 19(1)(a)."
+    },
+    "respondent": {
+      "label": "Respondent",
+      "party_name": "Union of India (Ministry of Electronics and Information Technology)",
+      "stance": "The emergency direction was lawfully issued under Section 69A of the IT Act to prevent imminent public disorder and protect critical power-grid infrastructure from targeted misinformation, satisfying the reasonable restriction threshold under Article 19(2)."
+    }
+  },
+  "issues_framed": [
+    "Whether the emergency takedown and blocking order dated 12 March 2025 violates the Petitioners' fundamental right to freedom of speech and expression under Article 19(1)(a) of the Constitution of India?",
+    "Whether the impugned order qualifies as a 'reasonable restriction' in the interest of 'public order' or 'incitement to an offence' under Article 19(2), applying the tests of proximate nexus and proportionality?",
+    "Whether non-disclosure of the unredacted review committee order and absence of pre-decisional hearing violated procedural safeguards under Section 69A of the Information Technology Act, 2000?"
+  ],
+  "fictional_facts": [
+    "Petitioner No. 1, Aarav Mehta, is an independent journalist contributing to Petitioner No. 2, CivicLens Media Foundation, a registered non-profit digital news platform with approximately 4.2 lakh monthly readers.",
+    "On 9 March 2025, CivicLens published a 14-minute documentary titled 'Dark Meters' alleging cost escalations and bid-rigging in a state-level smart electricity meter procurement contract worth Rs. 1,800 crore. The report relied on publicly filed audit extracts and anonymised emails from two purported insiders.",
+    "Within 36 hours of publication, clips from the documentary went viral across social media. Local civic groups called for peaceful demonstrations outside three district electricity offices. Two isolated incidents of stone-pelting occurred in District X late on 11 March 2025, though local police noted in their preliminary diary entry that no speaker from CivicLens attended or endorsed violence.",
+    "On 12 March 2025, at 11:40 PM, the Designated Officer under Section 69A of the Information Technology Act, 2000 issued an emergency interim blocking direction covering the entire 'Dark Meters' documentary URL, three follow-up explainer articles, and CivicLens's archived reader comment thread, citing 'imminent threat to public order and critical utility infrastructure.'",
+    "No pre-decisional notice or hearing was afforded to Petitioners prior to the takedown. On 14 March 2025, the Petitioners submitted a written representation seeking a copy of the reasoned order and an opportunity to redact any contested portions.",
+    "On 18 March 2025, the Review Committee confirmed the blocking order for an initial period of 90 days. Only a two-paragraph redacted summary was furnished to Petitioners, asserting that fuller disclosure was withheld in the 'interest of maintaining public tranquility and ongoing inquiry.'"
+  ],
+  "evidence": [
+    {
+      "exhibit_id": "EX-P1",
+      "title": "Transcript Extract of 'Dark Meters' Documentary",
+      "offered_by": "petitioner",
+      "summary": "Concludes with a statement urging citizens to 'file RTI applications and peacefully demand a statutory CAG performance audit of the tender.' Contains no explicit call for violence, blockade, or damage to utility equipment."
+    },
+    {
+      "exhibit_id": "EX-P2",
+      "title": "Redacted Summary of Blocking Order (18 March 2025)",
+      "offered_by": "petitioner",
+      "summary": "States only that 'certain unverified claims have the potential to destabilise public order near utility offices.' Does not identify specific timestamps or sentences deemed objectionable."
+    },
+    {
+      "exhibit_id": "EX-R1",
+      "title": "District Police Intelligence Note (11 March 2025)",
+      "offered_by": "respondent",
+      "summary": "Records two stone-pelting incidents at a substation in District X and screenshots of third-party WhatsApp forwards overlaying the 'Dark Meters' logo with messages urging crowds to 'shut down meter offices tonight.'"
+    },
+    {
+      "exhibit_id": "EX-R2",
+      "title": "Affidavit of State Power Utility Chief Engineer",
+      "offered_by": "respondent",
+      "summary": "Deposes that automated smart-meter feeder stations experienced three unauthorised tampering attempts on 12 March 2025, though attribution to documentary viewers remains under forensic investigation."
+    }
+  ],
+  "legal_sources": [
+    {
+      "source_id": "STAT-ART-19-1-A",
+      "type": "constitution",
+      "citation": "Article 19(1)(a)",
+      "full_title": "Constitution of India, Article 19(1)(a)",
+      "aliases": ["art 19(1)(a)", "article 19(1)(a)", "19(1)(a)", "art. 19(1)(a)"],
+      "verified": true,
+      "summary": "Guarantees to all citizens the fundamental right to freedom of speech and expression, including the freedom of the press and the right to receive and impart information."
+    },
+    {
+      "source_id": "STAT-ART-19-2",
+      "type": "constitution",
+      "citation": "Article 19(2)",
+      "full_title": "Constitution of India, Article 19(2)",
+      "aliases": ["art 19(2)", "article 19(2)", "19(2)", "art. 19(2)"],
+      "verified": true,
+      "summary": "Permits the State to impose only 'reasonable restrictions' by law on the exercise of Article 19(1)(a) on enumerated grounds: sovereignty and integrity of India, security of the State, friendly relations with foreign States, public order, decency or morality, contempt of court, defamation, or incitement to an offence."
+    },
+    {
+      "source_id": "STAT-ART-14",
+      "type": "constitution",
+      "citation": "Article 14",
+      "full_title": "Constitution of India, Article 14",
+      "aliases": ["art 14", "article 14", "art. 14"],
+      "verified": true,
+      "summary": "Guarantees equality before the law and equal protection of the laws; arbitrary State action violates Article 14."
+    },
+    {
+      "source_id": "STAT-ART-21",
+      "type": "constitution",
+      "citation": "Article 21",
+      "full_title": "Constitution of India, Article 21",
+      "aliases": ["art 21", "article 21", "art. 21"],
+      "verified": true,
+      "summary": "Protects life and personal liberty against deprivation except according to procedure established by law, which must be fair, just, and reasonable."
+    },
+    {
+      "source_id": "STAT-IT-69A",
+      "type": "statute",
+      "citation": "Section 69A, Information Technology Act, 2000",
+      "full_title": "Section 69A of the Information Technology Act, 2000",
+      "aliases": [
+        "section 69a",
+        "sec 69a",
+        "s. 69a",
+        "69a of the it act",
+        "section 69a of the it act",
+        "section 69a it act",
+        "information technology act section 69a"
+      ],
+      "verified": true,
+      "summary": "Empowers the Central Government to issue directions to block public access to information through any computer resource in the interest of sovereignty and integrity of India, defence of India, security of the State, friendly relations with foreign States, public order, or for preventing incitement to the commission of any cognizable offence relating to these grounds. Reasons must be recorded in writing."
+    },
+    {
+      "source_id": "CASE-SHREYA-SINGHAL",
+      "type": "precedent",
+      "citation": "Shreya Singhal v. Union of India, (2015) 5 SCC 1",
+      "full_title": "Shreya Singhal v. Union of India",
+      "aliases": ["shreya singhal", "shreya singhal v union of india", "shreya singhal v. uoi"],
+      "verified": true,
+      "summary": "Struck down Section 66A of the IT Act as vague and overbroad; distinguished 'discussion', 'advocacy', and 'incitement', holding only incitement threatens public order. Upheld Section 69A on the basis of narrow tailoring and built-in procedural safeguards, including written reasons and opportunity of hearing where practicable."
+    },
+    {
+      "source_id": "CASE-ANURADHA-BHASIN",
+      "type": "precedent",
+      "citation": "Anuradha Bhasin v. Union of India, (2020) 3 SCC 637",
+      "full_title": "Anuradha Bhasin v. Union of India",
+      "aliases": ["anuradha bhasin", "anuradha bhasin v union of india", "anuradha bhasin v. uoi"],
+      "verified": true,
+      "summary": "Held that freedom of speech and expression over the internet is protected under Article 19(1)(a). Orders imposing restrictions must be published, reasoned, non-indefinite, and satisfy the four-pronged proportionality test (legitimate goal, suitability, necessity / least restrictive alternative, and balancing)."
+    },
+    {
+      "source_id": "CASE-RANGARAJAN",
+      "type": "precedent",
+      "citation": "S. Rangarajan v. P. Jagjivan Ram, (1989) 2 SCC 574",
+      "full_title": "S. Rangarajan v. P. Jagjivan Ram",
+      "aliases": ["s. rangarajan", "rangarajan v jagjivan ram", "rangarajan"],
+      "verified": true,
+      "summary": "Established the 'spark in a powder keg' standard: restriction on free speech requires a direct, proximate, and anticipated danger intrinsically connected to the expression, not a remote, conjectural, or far-fetched threat."
+    },
+    {
+      "source_id": "CASE-PUTTASWAMY",
+      "type": "precedent",
+      "citation": "K.S. Puttaswamy v. Union of India, (2017) 10 SCC 1",
+      "full_title": "Justice K.S. Puttaswamy (Retd.) v. Union of India",
+      "aliases": ["puttaswamy", "k.s. puttaswamy", "ks puttaswamy v union of india"],
+      "verified": true,
+      "summary": "Affirmed the structured proportionality test for State actions infringing fundamental rights under Part III, requiring legality, legitimate aim, rational nexus, necessity, and procedural safeguards against abuse."
+    },
+    {
+      "source_id": "CASE-VG-ROW",
+      "type": "precedent",
+      "citation": "State of Madras v. V.G. Row, AIR 1952 SC 196",
+      "full_title": "State of Madras v. V.G. Row",
+      "aliases": ["v.g. row", "vg row", "state of madras v. v.g. row"],
+      "verified": true,
+      "summary": "Held that reasonableness of restrictions cannot be measured by an abstract standard; courts must examine the nature of the right, the underlying purpose, the extent and urgency of the evil sought to be remedied, and the proportionality of the imposition."
+    }
+  ],
+  "custom_vocabulary": [
+    "Aarav Mehta",
+    "CivicLens",
+    "Article 19(1)(a)",
+    "Article 19(2)",
+    "Section 69A",
+    "Information Technology Act",
+    "Shreya Singhal",
+    "Anuradha Bhasin",
+    "S. Rangarajan",
+    "Puttaswamy",
+    "V.G. Row",
+    "proximate nexus",
+    "proportionality",
+    "public order",
+    "incitement",
+    "chilling effect",
+    "Designated Officer",
+    "Review Committee",
+    "pre-decisional hearing",
+    "Dark Meters"
+  ]
+}

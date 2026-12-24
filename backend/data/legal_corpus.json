@@ -1,0 +1,98 @@
+[
+  {
+    "source_id": "CORPUS-ART-19-1-G",
+    "type": "constitution",
+    "citation": "Article 19(1)(g)",
+    "full_title": "Constitution of India, Article 19(1)(g)",
+    "domain": "Constitutional Law",
+    "summary": "Guarantees the right to practise any profession, or to carry on any occupation, trade, or business, subject to reasonable restrictions under Article 19(6)."
+  },
+  {
+    "source_id": "CORPUS-ART-32",
+    "type": "constitution",
+    "citation": "Article 32",
+    "full_title": "Constitution of India, Article 32",
+    "domain": "Constitutional Law",
+    "summary": "Guarantees the right to move the Supreme Court by appropriate proceedings for the enforcement of fundamental rights under Part III."
+  },
+  {
+    "source_id": "CORPUS-ART-226",
+    "type": "constitution",
+    "citation": "Article 226",
+    "full_title": "Constitution of India, Article 226",
+    "domain": "Constitutional Law",
+    "summary": "Empowers High Courts to issue writs for the enforcement of fundamental rights and for any other purpose."
+  },
+  {
+    "source_id": "CORPUS-CASE-MANEKA-GANDHI",
+    "type": "precedent",
+    "citation": "Maneka Gandhi v. Union of India, (1978) 1 SCC 248",
+    "full_title": "Maneka Gandhi v. Union of India",
+    "domain": "Constitutional Law",
+    "summary": "Held that Articles 14, 19, and 21 form a golden triangle; procedure established by law under Article 21 must be fair, just, and reasonable, incorporating principles of natural justice."
+  },
+  {
+    "source_id": "CORPUS-CASE-ROMESH-THAPPAR",
+    "type": "precedent",
+    "citation": "Romesh Thappar v. State of Madras, AIR 1950 SC 124",
+    "full_title": "Romesh Thappar v. State of Madras",
+    "domain": "Constitutional Law",
+    "summary": "Landmark ruling holding that freedom of speech and expression includes freedom of circulation, and restrictions cannot be justified on vague grounds of public safety without meeting Article 19(2)."
+  },
+  {
+    "source_id": "CORPUS-CASE-KESAVANANDA",
+    "type": "precedent",
+    "citation": "Kesavananda Bharati v. State of Kerala, (1973) 4 SCC 225",
+    "full_title": "Kesavananda Bharati v. State of Kerala",
+    "domain": "Constitutional Law",
+    "summary": "Established the Basic Structure doctrine, holding that Parliament cannot amend the Constitution so as to alter its basic features including judicial review and fundamental rights balance."
+  },
+  {
+    "source_id": "CORPUS-ICA-23",
+    "type": "statute",
+    "citation": "Section 23, Indian Contract Act, 1872",
+    "full_title": "Section 23 of the Indian Contract Act, 1872",
+    "domain": "Contract Law",
+    "summary": "Defines when consideration or object of an agreement is lawful; agreements forbidden by law or opposed to public policy are void."
+  },
+  {
+    "source_id": "CORPUS-ICA-39",
+    "type": "statute",
+    "citation": "Section 39, Indian Contract Act, 1872",
+    "full_title": "Section 39 of the Indian Contract Act, 1872",
+    "domain": "Contract Law",
+    "summary": "Addresses effect of refusal of a party to perform promise wholly, allowing the promisee to put an end to the contract unless acquiesced."
+  },
+  {
+    "source_id": "CORPUS-ICA-55",
+    "type": "statute",
+    "citation": "Section 55, Indian Contract Act, 1872",
+    "full_title": "Section 55 of the Indian Contract Act, 1872",
+    "domain": "Contract Law",
+    "summary": "Governs effect of failure to perform at a fixed time in a contract where time is or is not of the essence."
+  },
+  {
+    "source_id": "CORPUS-ICA-65",
+    "type": "statute",
+    "citation": "Section 65, Indian Contract Act, 1872",
+    "full_title": "Section 65 of the Indian Contract Act, 1872",
+    "domain": "Contract Law",
+    "summary": "Obligation of person who has received advantage under a void agreement or a contract that becomes void (restitution principle)."
+  },
+  {
+    "source_id": "CORPUS-CASE-MOHORI-BIBEE",
+    "type": "precedent",
+    "citation": "Mohori Bibee v. Dharmodas Ghose, ILR (1903) 30 Cal 539",
+    "full_title": "Mohori Bibee v. Dharmodas Ghose",
+    "domain": "Contract Law",
+    "summary": "Privy Council ruling holding that a contract entered into by a minor is void ab initio under Section 11 of the Indian Contract Act, 1872."
+  },
+  {
+    "source_id": "CORPUS-CASE-KAILASH-NATH",
+    "type": "precedent",
+    "citation": "Kailash Nath Associates v. DDA, (2015) 4 SCC 136",
+    "full_title": "Kailash Nath Associates v. Delhi Development Authority",
+    "domain": "Contract Law",
+    "summary": "Clarified principles under Section 74: proof of actual loss is a sine qua non unless loss is difficult or impossible to prove, in which case reasonable pre-estimate applies."
+  }
+]
