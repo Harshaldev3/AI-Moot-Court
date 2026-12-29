@@ -7,7 +7,7 @@
 [![Watch Full Demo](https://img.shields.io/badge/▶_Watch_Full_Demo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/m63vpU41Lp0)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](#system-architecture)
 [![React + Vite](https://img.shields.io/badge/React_18_+_Vite-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](#system-architecture)
-[![Deepgram en-IN](https://img.shields.io/badge/STT-Deepgram_en--IN-13EF93?style=for-the-badge)](#system-architecture)
+[![Deepgram en-IN](https://img.shields.io/badge/STT-Deepgram_en--IN-E042FF?style=for-the-badge)](#system-architecture)
 [![Multi-LLM Router](https://img.shields.io/badge/LLM_Router-Gemini_→_Groq_→_OpenRouter-4285F4?style=for-the-badge)](#system-architecture)
 
 <br/>
